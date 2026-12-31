@@ -1,19 +1,17 @@
 #pragma once
-#include "common.h"
 
 #include <fstream>
-#include <memory> 
+#include <string>
 
 class Reader {
-private:
-    std::unique_ptr<std::ifstream> file_;
-
 public:
-    Reader() = default;
-    ~Reader() = default;
-
     bool OpenFile(const std::string& path);
+    bool ReadLine(std::string& line);
     std::string ReadLine();
     bool MoreLines();
+    bool ReadFailed() const;
     void CloseFile();
+
+private:
+    std::ifstream file_;
 };

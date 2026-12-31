@@ -40,6 +40,23 @@
      </layout>
     </item>
     <item>
+     <layout class="QHBoxLayout" name="sourceLayout">
+      <item>
+       <widget class="QLabel" name="sourceLabel">
+        <property name="text">
+         <string>Источник</string>
+        </property>
+        <property name="buddy">
+         <cstring>Source</cstring>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="Source"/>
+      </item>
+     </layout>
+    </item>
+    <item>
      <widget class="QPushButton" name="Start">
       <property name="text">
        <string>Старт</string>

@@ -2,30 +2,37 @@ name: CI
 
 on:
   push:
-    branches: [ main, develop ] 
+    branches: [main, develop]
   pull_request:
-    branches: [ main ]   
+    branches: [main, develop]
 
 jobs:
-  Tests:
+  cli:
+    name: CLI without Qt (${{ matrix.os }})
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-      fail-fast: false 
-    
+      fail-fast: false
     runs-on: ${{ matrix.os }}
-    
-    steps:
-    - uses: actions/checkout@v4
-        
-    - name: Build and Test
-      shell: bash
-      run: |
-        if [ "$RUNNER_OS" == "Linux" ]; then
-          sudo apt-get update && sudo apt-get install -y cmake build-essential libgtest-dev
-        fi
 
-        cmake -B build -DBUILD_GUI=OFF
-        cmake --build build
-        cd build/tests
-        ./test-runner
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DBUILD_GUI=OFF -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  gui:
+    name: Linux GUI
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - name: Build
+        run: |
+          cmake -S . -B build -DBUILD_GUI=ON -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel --target log-analyzer-gui
