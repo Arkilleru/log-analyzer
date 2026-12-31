@@ -1,9 +1,10 @@
 #ifndef MENU_WINDOW_H
 #define MENU_WINDOW_H
 
+#include <QFutureWatcher>
 #include <QMainWindow>
-#include <QFileDialog>
-#include <QMessageBox>
+
+#include "../core/common.h"
 
 namespace Ui {
 class MenuWindow;
@@ -19,11 +20,12 @@ public:
 
 private slots:
     void on_Review_clicked();
-
     void on_Start_clicked();
+    void ShowAnalysisResult();
 
 private:
     Ui::MenuWindow *ui;
+    QFutureWatcher<AnalysisResult> analysis_;
 };
 
 #endif // MENU_WINDOW_H

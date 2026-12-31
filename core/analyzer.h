@@ -1,17 +1,8 @@
 #pragma once
 
-#include "reader.h"
-#include "parser.h"
-#include "statistics.h"
-#include <string>
+#include "common.h"
 
 class Analyzer {
-private:
-   Reader reader_; 
-   Parser parser_;
-   Statistics statistics_;
-
 public:
-    AnalysisResult analyze(const std::string& path);
+    AnalysisResult analyze(const std::string& path, const AnalysisOptions& options = {}) const;
 };
-

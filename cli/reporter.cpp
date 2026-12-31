@@ -1,97 +1,103 @@
 #include "reporter.h"
 
-std::string Reporter::GenerateGeneralStats(const AnalysisResult& data) {
-    std::string stats = "\033[34m";
-    stats += "General\n\n";
-    stats += "\033[0m";
+#include <algorithm>
+#include <iomanip>
+#include <sstream>
+#include <vector>
 
-    stats += "Total requests - " + std::to_string(data.total_processed) + '\n';
-    stats += "Sucсessful - " + std::to_string(data.successful_requests) + '\n';
-    stats += "Failed - " + std::to_string(data.successful_requests) + '\n';
-    stats += "Failed Parsing - " + std::to_string(data.failed_parses) + "\n\n";
+namespace {
+using Rows = std::vector<std::pair<std::string, Count>>;
 
-    return stats;
-}
-
-std::string Reporter::GenerateFormat(const AnalysisResult& data) {
-    std::string stats = "\033[31m";
-    stats += "Formats lines\n\n";
-    stats += "\033[0m";
-
-    for(const auto& format : data.format_counts) {
-        stats += LogFormatToString(format.first) + " - " + std::to_string(format.second) + "\n";
-    }
-    return stats + "\n";
-}
-
-std::vector<std::pair<std::string, int>> Reporter::ToSortedVector(const std::unordered_map<std::string, int>& mp) {
-    std::vector<std::pair<std::string, int>> sorted(mp.begin(), mp.end());
-
-    sort(sorted.begin(), sorted.end(), [](const auto& val1, const auto& val2) {
-        return val1.second > val2.second;
-    });
-
-    return sorted;
-
-}
-
-std::string Reporter::GenerateIpErrorsTop(const AnalysisResult& data) {
-    std::vector<std::pair<std::string, int>> sorted = ToSortedVector(data.ip);
-
-    std::string ip = "\033[33m";
-    ip += "Top errors IP\n\n";
-    ip += "\033[0m";
-
-    for(int i = 0; i < sorted.size() && i < 10; ++i) {
-        ip += sorted[i].first + " - " + std::to_string(sorted[i].second) + '\n';
-    }
-
-    return ip + '\n';
-}
-
-std::string Reporter::GenerateErrorTypes(const AnalysisResult& data) {
-    std::vector<std::pair<std::string, int>> sorted = ToSortedVector(data.error_counts);
-
-    std::string types = "\033[32m";
-    types += "Types errors\n\n";
-    types += "\033[0m";
-
-    for(int i = 0; i < sorted.size() && sorted[i].second != 0; ++i) {
-        types += sorted[i].first + " - " + std::to_string(sorted[i].second) + '\n';
-    }
-
-    return types + '\n';
-}
-
-std::string Reporter::GenerateTimeDistribution(const AnalysisResult& data) {
-    std::vector<std::pair<std::string, int>> sorted = ToSortedVector(data.time_distribution);
-
-    std::string time = "\033[36m";
-    time += "Time distribution\n\n";
-    time += "\033[0m";
-
-    for(int i = 0; i < sorted.size() && sorted[i].second != 0; ++i) {
-        if (sorted[i].first.size() == 1) {
-            time += "0";
+Rows SortedByCount(const Counts& counts) {
+    Rows rows(counts.begin(), counts.end());
+    std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) {
+        if (a.second != b.second) {
+            return a.second > b.second;
         }
-
-        time += sorted[i].first + " - " + std::to_string(sorted[i].second) + '\n';
-    }
-
-    return time + '\n';
+        return a.first < b.first;
+    });
+    return rows;
 }
 
-
-std::string Reporter::GenerateTextReport(const AnalysisResult& data) {
-    if (data.total_processed > 0) {
-        std::string report = GenerateGeneralStats(data);
-        report += GenerateFormat(data);
-        report += GenerateIpErrorsTop(data);
-        report += GenerateErrorTypes(data);
-        report += GenerateTimeDistribution(data);
-
-        return report;
+Rows Formats(const AnalysisResult& data) {
+    Rows rows;
+    for (const auto& [format, count] : data.format_counts) {
+        rows.emplace_back(LogFormatToString(format), count);
     }
+    std::sort(rows.begin(), rows.end());
+    return rows;
+}
 
-    return "invalid file format or file empty";
+void WriteRows(std::ostream& output, const Rows& rows) {
+    for (const auto& [key, count] : rows) {
+        output << key << " - " << count << '\n';
+    }
+    output << '\n';
+}
+
+void WriteJsonObject(std::ostream& output, const Rows& rows) {
+    output << '{';
+    bool first = true;
+    for (const auto& [key, count] : rows) {
+        if (!first) {
+            output << ", ";
+        }
+        output << std::quoted(key) << ": " << count;
+        first = false;
+    }
+    output << '}';
+}
+}
+
+std::string Reporter::GenerateTextReport(const AnalysisResult& data) const {
+    std::ostringstream report;
+    report << "\033[34mGeneral\033[0m\n\n"
+           << "Total requests - " << data.total_processed << '\n'
+           << "Successful - " << data.successful_requests << '\n'
+           << "Failed - " << data.error_requests << '\n'
+           << "Failed Parsing - " << data.failed_parses << '\n'
+           << "Filtered out - " << data.filtered_out << '\n'
+           << "Source - " << LogSourceToString(data.source) << "\n\n";
+
+    report << "\033[31mLog formats\033[0m\n\n";
+    WriteRows(report, Formats(data));
+
+    report << "\033[33mTop IP addresses by errors\033[0m\n\n";
+    auto top_ip = SortedByCount(data.ip);
+    if (top_ip.size() > 10) {
+        top_ip.resize(10);
+    }
+    WriteRows(report, top_ip);
+
+    report << "\033[32mHTTP errors\033[0m\n\n";
+    WriteRows(report, SortedByCount(data.error_counts));
+
+    report << "\033[36mErrors by hour\033[0m\n\n";
+    Rows hours(data.time_distribution.begin(), data.time_distribution.end());
+    std::sort(hours.begin(), hours.end());
+    WriteRows(report, hours);
+    return report.str();
+}
+
+std::string Reporter::GenerateJsonReport(const AnalysisResult& data) const {
+    std::ostringstream report;
+    report << "{\n"
+           << "  \"total_processed\": " << data.total_processed << ",\n"
+           << "  \"successful_requests\": " << data.successful_requests << ",\n"
+           << "  \"error_requests\": " << data.error_requests << ",\n"
+           << "  \"failed_parses\": " << data.failed_parses << ",\n"
+           << "  \"filtered_out\": " << data.filtered_out << ",\n"
+           << "  \"source\": " << std::quoted(LogSourceToString(data.source)) << ",\n"
+           << "  \"format_counts\": ";
+    WriteJsonObject(report, Formats(data));
+    report << ",\n  \"ip\": ";
+    WriteJsonObject(report, SortedByCount(data.ip));
+    report << ",\n  \"error_counts\": ";
+    WriteJsonObject(report, SortedByCount(data.error_counts));
+    report << ",\n  \"time_distribution\": ";
+    Rows hours(data.time_distribution.begin(), data.time_distribution.end());
+    std::sort(hours.begin(), hours.end());
+    WriteJsonObject(report, hours);
+    report << "\n}\n";
+    return report.str();
 }

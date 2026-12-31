@@ -11,11 +11,11 @@ TEST(StatisticsTest, NormalTest) {
 
     AnalysisResult data;
     statistic.Process(error_entry, data);
-    EXPECT_EQ(data.ip[error_entry.ip], 1);
-    EXPECT_EQ(data.time_distribution["18:00"], 1);
-    EXPECT_EQ(data.error_counts["400"], 1);
-    EXPECT_EQ(data.error_requests, 1);
-    EXPECT_EQ(data.successful_requests, 0);
+    EXPECT_EQ(data.ip[error_entry.ip], 1u);
+    EXPECT_EQ(data.time_distribution["18:00"], 1u);
+    EXPECT_EQ(data.error_counts["400"], 1u);
+    EXPECT_EQ(data.error_requests, 1u);
+    EXPECT_EQ(data.successful_requests, 0u);
 }
 
 
@@ -29,7 +29,7 @@ TEST(StatisticsTest, NoErrorTest) {
 
     AnalysisResult data;
     statistic.Process(error_entry, data);
-    EXPECT_EQ(data.successful_requests, 1);
+    EXPECT_EQ(data.successful_requests, 1u);
 }
 
 TEST(statisticsTest, ParseFailTest) {
@@ -42,5 +42,5 @@ TEST(statisticsTest, ParseFailTest) {
 
     AnalysisResult data;
     statistic.Process(error_entry, data);
-    EXPECT_EQ(data.failed_parses, 1);
+    EXPECT_EQ(data.failed_parses, 1u);
 }

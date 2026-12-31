@@ -1,7 +1,4 @@
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 6.3 REQUIRED COMPONENTS Widgets Concurrent)
 
 qt_standard_project_setup()
 
@@ -17,7 +14,6 @@ qt_add_executable(log-analyzer-gui
 
 target_link_libraries(log-analyzer-gui PRIVATE
     Qt6::Widgets
+    Qt6::Concurrent
     core_lib
 )
-
-qt_finalize_executable(log-analyzer-gui)

@@ -81,6 +81,7 @@ build/
 
 
 !tests/test_data/*.log
+!examples/*.log
 
 .DS_Store
 .qtcreator/

@@ -6,197 +6,171 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>483</width>
-    <height>443</height>
+    <width>760</width>
+    <height>590</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>Результат анализа</string>
   </property>
-  <widget class="QWidget" name="">
-   <property name="geometry">
-    <rect>
-     <x>260</x>
-     <y>0</y>
-     <width>248</width>
-     <height>461</height>
-    </rect>
-   </property>
-   <layout class="QGridLayout" name="gridLayout">
-    <item row="0" column="0">
-     <widget class="QGroupBox" name="TopIPErrors">
-      <property name="title">
-       <string>Топ ошибочных ip</string>
+  <layout class="QGridLayout" name="summaryLayout" columnstretch="1,1" rowstretch="1,2">
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="General">
+     <property name="title">
+      <string>Главное</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout">
+      <property name="labelAlignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
       </property>
-      <widget class="QTableWidget" name="IPTable">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>21</y>
-         <width>201</width>
-         <height>211</height>
-        </rect>
-       </property>
-       <column>
+      <item row="0" column="1">
+       <widget class="QLabel" name="total">
         <property name="text">
-         <string>IP</string>
+         <string>TextLabel</string>
         </property>
-       </column>
-       <column>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="Label_2">
         <property name="text">
-         <string>Count</string>
+         <string>Повреждённые строки</string>
         </property>
-       </column>
-      </widget>
-     </widget>
-    </item>
-    <item row="1" column="0">
-     <widget class="QGroupBox" name="groupBox_4">
-      <property name="title">
-       <string>Распределение ошибок по времени</string>
-      </property>
-      <widget class="QTableWidget" name="TimeDistributionTable">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>20</y>
-         <width>201</width>
-         <height>192</height>
-        </rect>
-       </property>
-       <column>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLabel" name="successful">
         <property name="text">
-         <string>Time</string>
+         <string>TextLabel</string>
         </property>
-       </column>
-       <column>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="Label_4">
         <property name="text">
-         <string>Count</string>
+         <string>Ошибочные</string>
         </property>
-       </column>
-      </widget>
-     </widget>
-    </item>
-   </layout>
-  </widget>
-  <widget class="QWidget" name="">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>261</width>
-     <height>461</height>
-    </rect>
-   </property>
-   <layout class="QGridLayout" name="gridLayout_2">
-    <item row="0" column="0">
-     <widget class="QGroupBox" name="General">
-      <property name="title">
-       <string>Главное</string>
-      </property>
-      <widget class="QWidget" name="formLayoutWidget">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>20</y>
-         <width>201</width>
-         <height>211</height>
-        </rect>
-       </property>
-       <layout class="QFormLayout" name="formLayout">
-        <property name="labelAlignment">
-         <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
-        </property>
-        <item row="0" column="1">
-         <widget class="QLabel" name="total">
-          <property name="text">
-           <string>TextLabel</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QLabel" name="Label_2">
-          <property name="text">
-           <string>Ошибка парсинга</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <widget class="QLabel" name="successful">
-          <property name="text">
-           <string>TextLabel</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="0">
-         <widget class="QLabel" name="Label_4">
-          <property name="text">
-           <string>Ошибочные</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="1">
-         <widget class="QLabel" name="errors">
-          <property name="text">
-           <string>TextLabel</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="0">
-         <widget class="QLabel" name="Label_3">
-          <property name="text">
-           <string>Успешные</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="1">
-         <widget class="QLabel" name="failed_parses">
-          <property name="text">
-           <string>TextLabel</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="0">
-         <widget class="QLabel" name="Label">
-          <property name="text">
-           <string>Всего</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </widget>
-    </item>
-    <item row="1" column="0">
-     <widget class="QGroupBox" name="TypesErrors">
-      <property name="title">
-       <string>Типы ошибок и их количество</string>
-      </property>
-      <widget class="QTableWidget" name="ErrorsTypeTable">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>20</y>
-         <width>211</width>
-         <height>192</height>
-        </rect>
-       </property>
-       <column>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QLabel" name="errors">
         <property name="text">
-         <string>Type</string>
+         <string>TextLabel</string>
         </property>
-       </column>
-       <column>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="Label_3">
         <property name="text">
-         <string>Count</string>
+         <string>Успешные</string>
         </property>
-       </column>
-      </widget>
-     </widget>
-    </item>
-   </layout>
-  </widget>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="failed_parses">
+        <property name="text">
+         <string>TextLabel</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QLabel" name="Label">
+        <property name="text">
+         <string>Всего</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QGroupBox" name="TypesErrors">
+     <property name="title">
+      <string>Ошибки по HTTP-статусам</string>
+     </property>
+     <layout class="QVBoxLayout" name="TypesErrorsLayout">
+      <item>
+       <widget class="QTableWidget" name="ErrorsTypeTable">
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+        </property>
+        <property name="editTriggers">
+         <enum>QAbstractItemView::EditTrigger::NoEditTriggers</enum>
+        </property>
+        <column>
+         <property name="text">
+          <string>HTTP-статус</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Число ошибок</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QGroupBox" name="TopIPErrors">
+     <property name="title">
+      <string>IP с наибольшим числом ошибок</string>
+     </property>
+     <layout class="QVBoxLayout" name="TopIPErrorsLayout">
+      <item>
+       <widget class="QTableWidget" name="IPTable">
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+        </property>
+        <property name="editTriggers">
+         <enum>QAbstractItemView::EditTrigger::NoEditTriggers</enum>
+        </property>
+        <column>
+         <property name="text">
+          <string>IP</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Число ошибок</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QGroupBox" name="groupBox_4">
+     <property name="title">
+      <string>Ошибки по часам</string>
+     </property>
+     <layout class="QVBoxLayout" name="groupBox_4Layout">
+      <item>
+       <widget class="QTableWidget" name="TimeDistributionTable">
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+        </property>
+        <property name="editTriggers">
+         <enum>QAbstractItemView::EditTrigger::NoEditTriggers</enum>
+        </property>
+        <column>
+         <property name="text">
+          <string>Час</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Число ошибок</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

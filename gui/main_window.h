@@ -14,7 +14,7 @@ class MainWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit MainWindow(const AnalysisResult& res, QWidget *parent = nullptr);
+    explicit MainWindow(AnalysisResult res, QWidget *parent = nullptr);
     ~MainWindow();
 
 private:
@@ -22,9 +22,9 @@ private:
     AnalysisResult result_;
 
     void UpdateGeneralStats();
-    void IPTable(const std::unordered_map<std::string, int>& ip);
-    void ErrorsTypeTable(const std::unordered_map<std::string, int>& types);
-    void TimeDistributionTable(std::unordered_map<std::string, int>& time);
+    void IPTable(const Counts& ip);
+    void ErrorsTypeTable(const Counts& types);
+    void TimeDistributionTable(const Counts& time);
 };
 
 #endif // MAIN_WINDOW_H
